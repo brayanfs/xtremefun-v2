@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/xtremefun-v2/',
+  base: '/xtremefun/',
 });

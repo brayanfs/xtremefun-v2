@@ -216,7 +216,7 @@ img {
 .hero-image img {
     width: 100%;
     height: auto;
-    max-height: clamp(280px, 52vh, 500px);
+    max-height: none;
     object-fit: contain;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -526,8 +526,9 @@ img {
     }
 
     .hero-image img {
+        width: 100%;
         height: auto;
-        max-height: 260px;
+        max-height: none;
         border-radius: 16px;
     }
 }

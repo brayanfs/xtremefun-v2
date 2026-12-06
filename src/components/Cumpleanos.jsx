@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Cumpleanos.css';
+import aventuraImg from '../assets/aventura.jpeg';
 
 const Cumpleanos = ({ abrirModalGlobal }) => {
   // Estado para el contador del paquete personalizado
@@ -24,7 +25,7 @@ const Cumpleanos = ({ abrirModalGlobal }) => {
       invitados: 50,
       duracion: "3 horas",
       incluye: ["Acceso a todas las atracciones", "Pastel de cortesía", "Habitación temática", "Comida para 50 personas"],
-      imagen: "https://images.unsplash.com/photo-1574360772545-3b7852c7a4a5?q=80&w=600&auto=format&fit=crop" // Imagen de trampolín
+      imagen: aventuraImg
     }
   ];
 

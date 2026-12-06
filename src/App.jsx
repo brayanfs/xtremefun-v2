@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import './App.css';
-import heroTrampolineImg from './assets/1.webp';
+import hero1Img from './assets/1.webp';
+import hero2Img from './assets/2.jpeg';
+import hero3Img from './assets/3.jpeg';
+import hero4Img from './assets/4.jpeg';
+import hero5Img from './assets/5.jpeg';
 import Cumpleanos from './components/Cumpleanos';
 import Auth from './components/Auth';
 import Comida from './components/Comida';
@@ -12,6 +16,14 @@ import ModalPagoQr from './components/ModalPagoQr';
 import ClienteCuenta from './components/ClienteCuenta';
 import { supabase } from './lib/supabaseClient';
 
+const HERO_SLIDES = [
+  { src: hero1Img, alt: 'Trampoline Park - Vista 1' },
+  { src: hero2Img, alt: 'Trampoline Park - Vista 2' },
+  { src: hero3Img, alt: 'Trampoline Park - Vista 3' },
+  { src: hero4Img, alt: 'Trampoline Park - Vista 4' },
+  { src: hero5Img, alt: 'Trampoline Park - Vista 5' },
+];
+
 const STORAGE_KEY_PERSONAL = 'xtremefun_personal_v1';
 const STORAGE_KEY_VENTAS = 'xtremefun_ventas_qr_v1';
 const STORAGE_KEY_CLIENTE_SESION = 'xtremefun_cliente_sesion_v1';
@@ -21,6 +33,7 @@ const ESTADO_NUBE_ID = 'megacenter_principal';
 
 function App() {
   const [vistaActual, setVistaActual] = useState('home');
+  const [heroIndex, setHeroIndex] = useState(0);
   const [modalAbierto, setModalAbierto] = useState(false);
   const [infoModal, setInfoModal] = useState({ titulo: '', texto: '', esReserva: false });
   const [menuUsuarioAbierto, setMenuUsuarioAbierto] = useState(false);
@@ -75,6 +88,23 @@ function App() {
 
   const [empleadoAutenticado, setEmpleadoAutenticado] = useState(null);
   const [nubeLista, setNubeLista] = useState(!supabase);
+
+  // Cambio automático del carrusel principal cuando estás en 'home'
+  useEffect(() => {
+    if (vistaActual !== 'home') return;
+    const intervalo = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(intervalo);
+  }, [vistaActual]);
+
+  const irHeroAnterior = () => {
+    setHeroIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
+  };
+
+  const irHeroSiguiente = () => {
+    setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
 
   const guardarEnNube = useCallback(
     async (nuevoPersonal, nuevasVentas, nuevasSesiones, nuevosClientes) => {
@@ -548,11 +578,45 @@ function App() {
               </button>
             </div>
           </div>
+
           <div className="hero-image">
-            <img
-              src={heroTrampolineImg}
-              alt="Trampoline Park"
-            />
+            <div className="hero-carousel-box">
+              <img
+                src={HERO_SLIDES[heroIndex].src}
+                alt={HERO_SLIDES[heroIndex].alt}
+              />
+
+              <button
+                type="button"
+                className="hero-carousel-btn prev"
+                onClick={irHeroAnterior}
+                aria-label="Imagen anterior"
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                className="hero-carousel-btn next"
+                onClick={irHeroSiguiente}
+                aria-label="Siguiente imagen"
+              >
+                ›
+              </button>
+
+              <div className="hero-carousel-dots">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.alt}
+                    type="button"
+                    className={`hero-dot ${idx === heroIndex ? 'active' : ''}`}
+                    onClick={() => setHeroIndex(idx)}
+                    aria-label={`Ver imagen ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
             <div className="badge">Nivel 3</div>
           </div>
         </main>

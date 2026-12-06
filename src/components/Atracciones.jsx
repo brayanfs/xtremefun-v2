@@ -1,5 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './Atracciones.css';
+import promo1Img from '../assets/promo1.jfif';
+import promo2Img from '../assets/promo2.jfif';
+import trampolinImg from '../assets/trampolin.jpeg';
+import bowlingImg from '../assets/bowling.jfif';
+import tirolesaImg from '../assets/tirolesa.jpg';
+import laserImg from '../assets/laser.jfif';
+
+const PROMO_IMAGENES = [
+  {
+    src: promo1Img,
+    alt: 'Promo 1 - Trampoline Park',
+  },
+  {
+    src: promo2Img,
+    alt: 'Promo 2 - XtremeFun',
+  },
+];
 
 const mapearAtraccionId = (nombrePaquete) => {
   const n = nombrePaquete.toLowerCase();
@@ -17,6 +34,23 @@ const Atracciones = ({
   onIniciarPagoQr,
 }) => {
   const [carrito, setCarrito] = useState([]);
+  const [promoIndex, setPromoIndex] = useState(0);
+
+  // Cambio automático cada 4 segundos
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setPromoIndex((prev) => (prev + 1) % PROMO_IMAGENES.length);
+    }, 4000);
+    return () => clearInterval(intervalo);
+  }, []);
+
+  const irPromoAnterior = () => {
+    setPromoIndex((prev) => (prev === 0 ? PROMO_IMAGENES.length - 1 : prev - 1));
+  };
+
+  const irPromoSiguiente = () => {
+    setPromoIndex((prev) => (prev + 1) % PROMO_IMAGENES.length);
+  };
 
   const paquetes = [
     {
@@ -24,28 +58,28 @@ const Atracciones = ({
       nombre: 'Trampoline Park',
       precio: 50,
       desc: '1 Hora de salto en todas las zonas.',
-      img: 'https://images.unsplash.com/photo-1574360772545-3b7852c7a4a5?q=80&w=400&auto=format&fit=crop',
+      img: trampolinImg,
     },
     {
       id: 2,
       nombre: 'Bowling',
       precio: 40,
       desc: '1 Turno completo. Incluye calzados.',
-      img: 'https://images.unsplash.com/photo-1538511059549-6984e388863a?q=80&w=400&auto=format&fit=crop',
+      img: bowlingImg,
     },
     {
       id: 3,
       nombre: 'Tirolesa Extrema',
       precio: 60,
       desc: 'Descenso completo con equipo de seguridad.',
-      img: 'https://images.unsplash.com/photo-1521677237042-9108e0b0c5b9?q=80&w=400&auto=format&fit=crop',
+      img: tirolesaImg,
     },
     {
       id: 4,
       nombre: 'Láser Tag',
       precio: 45,
       desc: 'Partida de 15 minutos por equipos.',
-      img: 'https://images.unsplash.com/photo-1595859702898-24d3e3f8b0c8?q=80&w=400&auto=format&fit=crop',
+      img: laserImg,
     },
   ];
 
@@ -135,11 +169,44 @@ const Atracciones = ({
             Reclamar Beneficio
           </button>
         </div>
-        <img
-          src="https://images.unsplash.com/photo-1574360772545-3b7852c7a4a5?q=80&w=600&auto=format&fit=crop"
-          alt="Promo"
-          className="promo-img"
-        />
+
+        <div className="promo-carousel">
+          <img
+            src={PROMO_IMAGENES[promoIndex].src}
+            alt={PROMO_IMAGENES[promoIndex].alt}
+            className="promo-img"
+          />
+
+          <button
+            type="button"
+            className="promo-carousel-btn prev"
+            onClick={irPromoAnterior}
+            aria-label="Imagen anterior"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            className="promo-carousel-btn next"
+            onClick={irPromoSiguiente}
+            aria-label="Siguiente imagen"
+          >
+            ›
+          </button>
+
+          <div className="promo-carousel-dots">
+            {PROMO_IMAGENES.map((img, index) => (
+              <button
+                key={img.alt}
+                type="button"
+                className={`promo-dot ${index === promoIndex ? 'active' : ''}`}
+                onClick={() => setPromoIndex(index)}
+                aria-label={`Ver promoción ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="seccion-header">

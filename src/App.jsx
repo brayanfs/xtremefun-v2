@@ -14,6 +14,7 @@ import OperadorPanel from './components/OperadorPanel';
 import AccesoAdmin, { PERSONAL_INICIAL } from './components/AccesoAdmin';
 import ModalPagoQr from './components/ModalPagoQr';
 import ClienteCuenta from './components/ClienteCuenta';
+import InformeProyecto from './components/InformeProyecto';
 import { supabase } from './lib/supabaseClient';
 
 const HERO_SLIDES = [
@@ -89,7 +90,6 @@ function App() {
   const [empleadoAutenticado, setEmpleadoAutenticado] = useState(null);
   const [nubeLista, setNubeLista] = useState(!supabase);
 
-  // Cambio automático del carrusel principal cuando estás en 'home'
   useEffect(() => {
     if (vistaActual !== 'home') return;
     const intervalo = setInterval(() => {
@@ -478,6 +478,7 @@ function App() {
           <button type="button" className="nav-link" onClick={() => navegarA('atracciones')}>Atracciones</button>
           <button type="button" className="nav-link" onClick={() => navegarA('cumpleanos')}>Cumpleaños</button>
           <button type="button" className="nav-link" onClick={() => navegarA('comida')}>Comida</button>
+          <button type="button" className="nav-link" onClick={() => navegarA('informe')}>Informe</button>
         </nav>
 
         <div className="header-actions">
@@ -638,6 +639,9 @@ function App() {
           onRequiereLoginCliente={handleRequiereLoginCliente}
           onIniciarPagoQr={handleIniciarPagoQr}
         />
+      )}
+      {vistaActual === 'informe' && (
+        <InformeProyecto volverAlInicio={() => navegarA('home')} />
       )}
       {vistaActual === 'login' && (
         <Auth

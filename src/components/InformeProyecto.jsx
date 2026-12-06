@@ -1,11 +1,22 @@
 import { useState } from 'react';
 import './InformeProyecto.css';
+import fig13Img from '../assets/13.png';
+import fig14Img from '../assets/14.png';
+import fig15Img from '../assets/15.png';
+import fig16Img from '../assets/16.png';
+import fig17Img from '../assets/17.png';
+import fig18Img from '../assets/18.png';
+import fig19Img from '../assets/19.png';
+import fig20Img from '../assets/20.png';
+import fig21Img from '../assets/21.png';
+import fig22Img from '../assets/22.png';
+import fig23Img from '../assets/23.png';
+import fig24Img from '../assets/24.png';
+import fig25Img from '../assets/25.png';
 
 // =========================================================================
-// ESPACIO PARA IMPORTAR TUS DIAGRAMAS Y CAPTURAS DESDE src/assets/
+// ESPACIO PARA IMPORTAR TUS DIAGRAMAS DESDE src/assets/
 // Descomenta y reemplaza los placeholders cuando guardes tus imágenes:
-// import arbolProblemasImg from '../assets/arbol_problemas.png';
-// import ganttImg from '../assets/gantt.png';
 // import dfd0Img from '../assets/dfd_nivel0.png';
 // import dfd1Img from '../assets/dfd_nivel1.png';
 // import dfd2Img from '../assets/dfd_nivel2.png';
@@ -18,7 +29,7 @@ import './InformeProyecto.css';
 // import clasesImg from '../assets/uml_clases.png';
 // =========================================================================
 
-// Generador de marcador visual SVG mientras conectas tus archivos reales en src/assets/
+// Generador de marcador visual SVG mientras conectas tus diagramas reales en src/assets/
 const crearPlaceholderDiagrama = (codigo, titulo, subtitulo, colorFondo = '#2C3E50') => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
     <rect width="900" height="500" fill="${colorFondo}" rx="16"/>
@@ -141,34 +152,82 @@ const DIAGRAMAS_UML = [
 
 const PROTOTIPOS_PANTALLAS = [
   {
-    figura: 'Figuras 13 - 14',
-    titulo: 'Identificación por CI y Registro de Cliente',
-    descripcion: 'Búsqueda rápida por Cédula de Identidad y formulario de alta para clientes nuevos.',
-    src: crearPlaceholderDiagrama('FIGURAS 13-14', 'Identificación y Registro de Cliente', 'Verificación de CI en tiempo real', '#1e3a8a'),
+    figura: 'Figura 13',
+    titulo: 'Pantalla de identificación del cliente por CI',
+    descripcion: 'Ingreso del número de Cédula de Identidad para verificar si el cliente ya está registrado.',
+    src: fig13Img,
   },
   {
-    figura: 'Figuras 15 - 16',
-    titulo: 'Exención de Responsabilidad (Waiver) y Firma Digital',
-    descripcion: 'Firma táctil/mouse obligatoria del titular o tutor antes de habilitar el pago, generando ID de exención vigente.',
-    src: crearPlaceholderDiagrama('FIGURAS 15-16', 'Waiver de Responsabilidad y Firma', 'Respaldo legal vinculado a la venta', '#1d4ed8'),
+    figura: 'Figura 14',
+    titulo: 'Registro de nuevo cliente',
+    descripcion: 'Formulario de alta con CI, nombre, apellido, teléfono y correo electrónico.',
+    src: fig14Img,
   },
   {
-    figura: 'Figuras 17 - 19',
-    titulo: 'Inicio, Tienda de Paquetes y Carrito',
-    descripcion: 'Catálogo interactivo con Trampoline Park, Bowling, Tirolesa, Láser Tag, snacks y carrito dinámico.',
-    src: crearPlaceholderDiagrama('FIGURAS 17-19', 'Tienda de Paquetes y Carrito', 'Selección de planes por tiempo y extras', '#0f172a'),
+    figura: 'Figura 15',
+    titulo: 'Exención de responsabilidad (waiver) y firma del cliente',
+    descripcion: 'Lectura de términos y firma digital obligatoria antes de continuar con el pago.',
+    src: fig15Img,
   },
   {
-    figura: 'Figuras 20 - 22',
-    titulo: 'Módulo de Cobro, Ticket QR y Factura Comercial',
-    descripcion: 'Selección de método de pago (Efectivo, QR Simple, Tarjeta), emisión de QR único y factura comercial.',
-    src: crearPlaceholderDiagrama('FIGURAS 20-22', 'Cobro, Código QR y Factura', 'Integración simulada con SIN y WhatsApp API', '#1e293b'),
+    figura: 'Figura 16',
+    titulo: 'Confirmación de la exención firmada',
+    descripcion: 'Visualización del ID de exención generado, vigencia y firma registrada.',
+    src: fig16Img,
   },
   {
-    figura: 'Figuras 23 - 25',
-    titulo: 'Control de Acceso y Monitoreo en Vivo',
-    descripcion: 'Escaneo de QR, asignación de manilla (ej. M-407) y temporizador en cuenta regresiva por atracción.',
-    src: crearPlaceholderDiagrama('FIGURAS 23-25', 'Control de Acceso y Monitoreo', 'Control exacto de tiempo restante en sala', '#334155'),
+    figura: 'Figura 17',
+    titulo: 'Pantalla de inicio de XtremeFun',
+    descripcion: 'Vista principal del sistema con navegación hacia reservas, eventos y panel administrativo.',
+    src: fig17Img,
+  },
+  {
+    figura: 'Figura 18',
+    titulo: 'Tienda y paquetes de XtremeFun',
+    descripcion: 'Selección de atracciones y planes (Trampoline Park, Bowling, Tirolesa Extrema, Láser Tag) y extras.',
+    src: fig18Img,
+  },
+  {
+    figura: 'Figura 19',
+    titulo: 'Carrito de compras',
+    descripcion: 'Resumen de ítems agregados, cantidades y total parcial antes del cobro.',
+    src: fig19Img,
+  },
+  {
+    figura: 'Figura 20',
+    titulo: 'Módulo de ventas: resumen de compra y selección del método de pago',
+    descripcion: 'Confirmación del monto a cobrar y elección de método de pago (Efectivo, QR Simple o Tarjeta).',
+    src: fig20Img,
+  },
+  {
+    figura: 'Figura 21',
+    titulo: 'Venta y cobro exitoso con ticket y código QR',
+    descripcion: 'Generación del código de venta, código QR de acceso y confirmación de envío.',
+    src: fig21Img,
+  },
+  {
+    figura: 'Figura 22',
+    titulo: 'Factura comercial',
+    descripcion: 'Comprobante de XTREMEFUN S.R.L. con NIT/CI, detalle de ítems, subtotal y total a pagar.',
+    src: fig22Img,
+  },
+  {
+    figura: 'Figura 23',
+    titulo: 'Control de acceso: validación del código QR o ID de venta',
+    descripcion: 'Verificación de pase por atracción ingresando el código QR o ID de venta.',
+    src: fig23Img,
+  },
+  {
+    figura: 'Figura 24',
+    titulo: 'Pase activado y manilla asignada',
+    descripcion: 'Confirmación de ingreso con asignación de manilla física (por ejemplo, M-407).',
+    src: fig24Img,
+  },
+  {
+    figura: 'Figura 25',
+    titulo: 'Monitoreo en vivo de tiempos de la atracción',
+    descripcion: 'Seguimiento en tiempo real del cliente activo, hora de ingreso/salida y tiempo restante.',
+    src: fig25Img,
   },
 ];
 
@@ -216,7 +275,6 @@ const DICCIONARIO_DATOS = [
   { dato: 'incidente', def: 'atraccion + (cliente) + empleado + descripcion + gravedad + fecha_hora + acciones_tomadas' },
 ];
 
-// Subcomponente reutilizable de Carrusel de Diagramas / Capturas
 function CarruselInforme({ tituloSeccion, items, onAmpliarImagen }) {
   const [indice, setIndice] = useState(0);
   const actual = items[indice];
@@ -273,7 +331,6 @@ function CarruselInforme({ tituloSeccion, items, onAmpliarImagen }) {
         </button>
       </div>
 
-      {/* Miniaturas / Pestañas rápidas de cada diagrama */}
       <div className="inf-carousel-tabs">
         {items.map((item, idx) => (
           <button
@@ -323,7 +380,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
 
   return (
     <div className="informe-page">
-      {/* BARRA SUPERIOR DE NAVEGACIÓN DEL INFORME */}
       <nav className="informe-navbar">
         <div className="informe-nav-brand">
           <span className="inf-dot-brand" />
@@ -375,9 +431,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
         )}
       </nav>
 
-      {/* =========================================================
-          SECCIÓN 0: CARÁTULA INSTITUCIONAL
-         ========================================================= */}
       <section id="caratula" className="caratula-hero">
         <div className="caratula-card">
           <div className="caratula-institucion">
@@ -435,9 +488,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
       </section>
 
       <div className="informe-contenido">
-        {/* =========================================================
-            PARTE I: PLANTEAMIENTO DEL PROYECTO
-           ========================================================= */}
         <section id="parte1" className="informe-seccion">
           <div className="seccion-titulo-bloque">
             <span className="parte-badge">PARTE I</span>
@@ -445,7 +495,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             <p>Contexto empresarial, problemática actual, objetivos, alcances y planificación.</p>
           </div>
 
-          {/* 1 y 2. Introducción y Tarifas */}
           <div className="grid-dos-columnas">
             <div className="info-card">
               <h3>1. Introducción y Antecedentes (XTREMEFUN S.R.L.)</h3>
@@ -486,7 +535,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             </div>
           </div>
 
-          {/* 3. Árbol de Problemas Interactivo */}
           <div className="info-card">
             <h3>3. Planteamiento y Árbol de Problemas</h3>
             <p className="problema-pregunta">
@@ -529,7 +577,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             </div>
           </div>
 
-          {/* 4 y 5. Propósito, Alcances y Límites */}
           <div className="grid-dos-columnas">
             <div className="info-card">
               <h3>4. Objetivo General y Específicos</h3>
@@ -559,7 +606,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             </div>
           </div>
 
-          {/* 6. Cronograma de Actividades */}
           <div className="info-card">
             <div className="card-header-flex">
               <h3>6. Planificación y Cronograma de Actividades (Gantt)</h3>
@@ -610,9 +656,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
           </div>
         </section>
 
-        {/* =========================================================
-            PARTE II: ANÁLISIS Y DISEÑO ESTRUCTURADO
-           ========================================================= */}
         <section id="parte2" className="informe-seccion">
           <div className="seccion-titulo-bloque">
             <span className="parte-badge">PARTE II</span>
@@ -620,14 +663,12 @@ const InformeProyecto = ({ volverAlInicio }) => {
             <p>Modelo esencial (notación Yourdon), DFD por niveles, DER, DTS y Modelo Relacional 3FN.</p>
           </div>
 
-          {/* Carrusel de Diagramas Estructurados */}
           <CarruselInforme
             tituloSeccion="Diagramas Estructurados"
             items={DIAGRAMAS_ESTRUCTURADOS}
             onAmpliarImagen={setImagenModal}
           />
 
-          {/* Lista de Acontecimientos + Diccionario de Datos */}
           <div className="grid-dos-columnas" style={{ marginTop: '1.75rem' }}>
             <div className="info-card">
               <h3>7.1.c) Lista de Acontecimientos (11 Eventos)</h3>
@@ -685,7 +726,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             </div>
           </div>
 
-          {/* 8. Modelo Relacional */}
           <div className="info-card" style={{ marginTop: '1.75rem' }}>
             <h3>8. Modelo Relacional Normalizado (3FN - 13 Tablas)</h3>
             <div className="relacional-grid">
@@ -706,9 +746,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
           </div>
         </section>
 
-        {/* =========================================================
-            PARTE III: ANÁLISIS Y DISEÑO ORIENTADO A OBJETOS (UML)
-           ========================================================= */}
         <section id="parte3" className="informe-seccion">
           <div className="seccion-titulo-bloque">
             <span className="parte-badge">PARTE III</span>
@@ -716,14 +753,12 @@ const InformeProyecto = ({ volverAlInicio }) => {
             <p>Requisitos RF/RNF, Casos de Uso, Modelo Conceptual, Secuencia, Actividades, Clases y Arquitectura.</p>
           </div>
 
-          {/* Carrusel de Diagramas UML */}
           <CarruselInforme
             tituloSeccion="Diagramas UML"
             items={DIAGRAMAS_UML}
             onAmpliarImagen={setImagenModal}
           />
 
-          {/* Requisitos Funcionales y No Funcionales */}
           <div className="info-card" style={{ marginTop: '1.75rem' }}>
             <div className="card-header-flex">
               <h3>9.1. Especificación de Requisitos (RF y RNF)</h3>
@@ -753,7 +788,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
             </div>
           </div>
 
-          {/* Especificación de Casos de Uso Clave */}
           <div className="grid-dos-columnas" style={{ marginTop: '1.75rem' }}>
             <div className="info-card">
               <h3>Tabla 10. Caso de Uso: «Completar venta»</h3>
@@ -777,9 +811,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
           </div>
         </section>
 
-        {/* =========================================================
-            PROTOTIPOS, CONCLUSIONES Y ANEXO
-           ========================================================= */}
         <section id="prototipos" className="informe-seccion">
           <div className="seccion-titulo-bloque">
             <span className="parte-badge">IMPLEMENTACIÓN Y CIERRE</span>
@@ -817,11 +848,11 @@ const InformeProyecto = ({ volverAlInicio }) => {
               <div className="repo-box">
                 <span>Repositorio Oficial GitHub:</span>
                 <a
-                  href="https://github.com/brayanfs/xtremefun-v2.git"
+                  href="https://github.com/lhinof/Xtreme-Fun.git"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  https://github.com/brayanfs/xtremefun-v2.git ↗
+                  https://github.com/lhinof/Xtreme-Fun.git ↗
                 </a>
               </div>
             </div>
@@ -829,7 +860,6 @@ const InformeProyecto = ({ volverAlInicio }) => {
         </section>
       </div>
 
-      {/* MODAL LIGHTBOX PARA VER DIAGRAMAS EN GRANDE */}
       {imagenModal && (
         <div className="inf-lightbox-overlay" onClick={() => setImagenModal(null)}>
           <div className="inf-lightbox-content" onClick={(e) => e.stopPropagation()}>

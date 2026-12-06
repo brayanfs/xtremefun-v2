@@ -848,11 +848,11 @@ const InformeProyecto = ({ volverAlInicio }) => {
               <div className="repo-box">
                 <span>Repositorio Oficial GitHub:</span>
                 <a
-                  href="https://github.com/lhinof/Xtreme-Fun.git"
+                  href="https://github.com/brayanfs/xtremefun-v2.git"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  https://github.com/lhinof/Xtreme-Fun.git ↗
+                  https://github.com/brayanfs/xtremefun-v2.git ↗
                 </a>
               </div>
             </div>

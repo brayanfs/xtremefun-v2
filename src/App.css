@@ -207,7 +207,7 @@ img {
 }
 
 .hero-image {
-    flex: 1;
+    flex: 1 1 420px;
     position: relative;
     min-width: 0;
     max-width: 560px;
@@ -397,7 +397,7 @@ img {
 }
 
 /* =========================================
-   9. RESPONSIVE: TABLETS (<= 992px)
+9. RESPONSIVE: TABLETS (<= 992px)
    ========================================= */
 @media (max-width: 992px) {
     .nav {
@@ -437,7 +437,7 @@ img {
 }
 
 /* =========================================
-   10. RESPONSIVE: TELÉFONOS (<= 768px)
+10. RESPONSIVE: TELÉFONOS (<= 768px)
    ========================================= */
 @media (max-width: 768px) {
     .btn-menu-movil {
@@ -489,7 +489,7 @@ img {
 }
 
 /* =========================================
-   11. RESPONSIVE: MÓVILES PEQUEÑOS (<= 480px)
+11. RESPONSIVE: MÓVILES PEQUEÑOS (<= 480px)
    ========================================= */
 @media (max-width: 480px) {
     .header {

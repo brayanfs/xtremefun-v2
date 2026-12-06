@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import './App.css';
+import heroTrampolineImg from './assets/1.webp';
 import Cumpleanos from './components/Cumpleanos';
 import Auth from './components/Auth';
 import Comida from './components/Comida';
@@ -549,7 +550,7 @@ function App() {
           </div>
           <div className="hero-image">
             <img
-              src="https://images.unsplash.com/photo-1574360772545-3b7852c7a4a5?q=80&w=800&auto=format&fit=crop"
+              src={heroTrampolineImg}
               alt="Trampoline Park"
             />
             <div className="badge">Nivel 3</div>

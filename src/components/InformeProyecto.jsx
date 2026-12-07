@@ -69,8 +69,8 @@ const CRONOGRAMA = [
   { n: 3, fase: 'Parte II: Análisis estructurado', inicio: '19/10/2026', fin: '16/11/2026', duracion: '28 días', estado: 'Completado' },
   { n: 4, fase: 'Parte III: Análisis y diseño OO', inicio: '02/11/2026', fin: '23/11/2026', duracion: '21 días', estado: 'Completado' },
   { n: 5, fase: 'Desarrollo del sistema', inicio: '02/11/2026', fin: '30/11/2026', duracion: '28 días', estado: 'Completado' },
-  { n: 6, fase: 'Pruebas y correcciones', inicio: '23/11/2026', fin: '04/12/2026', duracion: '11 días', estado: 'Pendiente' },
-  { n: 7, fase: 'Informe final e impresión', inicio: '25/11/2026', fin: '07/12/2026', duracion: '12 días', estado: 'Pendiente' },
+  { n: 6, fase: 'Pruebas y correcciones', inicio: '23/11/2026', fin: '04/12/2026', duracion: '11 días', estado: 'Completado' },
+  { n: 7, fase: 'Informe final e impresión', inicio: '25/11/2026', fin: '07/12/2026', duracion: '12 días', estado: 'Completado' },
   { n: 8, fase: 'Defensa del proyecto', inicio: '08/12/2026', fin: '09/12/2026', duracion: '1 día', estado: 'Pendiente' },
 ];
 

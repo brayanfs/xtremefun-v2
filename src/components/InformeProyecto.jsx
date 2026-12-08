@@ -17,16 +17,16 @@ import fig25Img from '../assets/25.png';
 // =========================================================================
 // ESPACIO PARA IMPORTAR TUS DIAGRAMAS DESDE src/assets/
 // Descomenta y reemplaza los placeholders cuando guardes tus imágenes:
-// import dfd0Img from '../assets/dfd_nivel0.png';
+import dfd0Img from '../assets/diagrama1.jfif';
 // import dfd1Img from '../assets/dfd_nivel1.png';
 // import dfd2Img from '../assets/dfd_nivel2.png';
-// import derImg from '../assets/der.png';
+import derImg from '../assets/diagrama6.jpeg';
 // import dtsImg from '../assets/dts.png';
-// import casosUsoImg from '../assets/uml_casos_uso.png';
+import casosUsoImg from '../assets/diagrama8.jpeg';
 // import conceptualImg from '../assets/uml_conceptual.png';
-// import secuenciaImg from '../assets/uml_secuencia.png';
+import secuenciaImg from '../assets/diagrama10.jpeg';
 // import actividadesImg from '../assets/uml_actividades.png';
-// import clasesImg from '../assets/uml_clases.png';
+import clasesImg from '../assets/diagrama12.jpeg';
 // =========================================================================
 
 // Generador de marcador visual SVG mientras conectas tus diagramas reales en src/assets/
@@ -80,7 +80,7 @@ const DIAGRAMAS_ESTRUCTURADOS = [
     figura: 'Figura 3',
     titulo: 'Diagrama de Contexto (Nivel 0)',
     descripcion: 'Entidades externas (Cliente, Cajero, Operador, Gerente, Pasarela, WhatsApp API, SIN) y flujos principales del sistema.',
-    src: crearPlaceholderDiagrama('FIGURA 3', 'Diagrama de Contexto (Nivel 0)', 'Notación Yourdon - Sistema XtremeFun Megacenter', '#1e3a5f'),
+    src: dfd0Img,
   },
   {
     id: 'dfd1',
@@ -101,7 +101,7 @@ const DIAGRAMAS_ESTRUCTURADOS = [
     figura: 'Figura 6',
     titulo: 'Diagrama Entidad-Relación (DER)',
     descripcion: '13 entidades normalizadas en 3FN: Cliente, ExencionResponsabilidad, VentaTicket, Producto, DetalleVenta, Factura, Pago, TicketEntrada, etc.',
-    src: crearPlaceholderDiagrama('FIGURA 6', 'Diagrama Entidad-Relación (DER)', 'Modelo lógico de datos en Tercera Forma Normal (3FN)', '#1f2937'),
+    src: derImg,
   },
   {
     id: 'dts',
@@ -118,7 +118,7 @@ const DIAGRAMAS_UML = [
     figura: 'Figura 8',
     titulo: 'Diagrama de Casos de Uso (UML)',
     descripcion: 'Módulos de Atención al Cliente y Ventas (UC1.1–UC1.9), Control de Ingreso (UC2.1–UC2.3) y Administración (UC3.1–UC3.3).',
-    src: crearPlaceholderDiagrama('FIGURA 8 • UML', 'Diagrama de Casos de Uso', 'Actores: Cliente, Cajero, Operador, Gerente y Servicios Externos', '#1e293b'),
+    src: casosUsoImg,
   },
   {
     id: 'conceptual',
@@ -132,7 +132,7 @@ const DIAGRAMAS_UML = [
     figura: 'Figura 10',
     titulo: 'Diagrama de Secuencia: Venta, Contrato, Pago y Factura',
     descripcion: 'Interacción cronológica entre Cajero, UI, ControladorVenta, ExencionResponsabilidad, VentaTicket, Pago, Factura, BD y WhatsApp.',
-    src: crearPlaceholderDiagrama('FIGURA 10 • UML', 'Diagrama de Secuencia', 'Flujo completo de verificación de CI, firma de waiver, cobro y QR', '#1e3a5f'),
+    src: secuenciaImg,
   },
   {
     id: 'actividades',
@@ -146,7 +146,7 @@ const DIAGRAMAS_UML = [
     figura: 'Figura 12',
     titulo: 'Diagrama de Clases de Diseño',
     descripcion: 'Atributos tipados, claves PK/FK y métodos de negocio (+verificarExencion(), +calcularMontoTotal(), +generarCodigoQR(), +validarVigencia()).',
-    src: crearPlaceholderDiagrama('FIGURA 12 • UML', 'Diagrama de Clases de Diseño', 'Estructura orientada a objetos lista para implementación', '#243b53'),
+    src: clasesImg,
   },
 ];
 

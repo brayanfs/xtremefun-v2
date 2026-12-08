@@ -18,12 +18,12 @@ import fig25Img from '../assets/25.png';
 // ESPACIO PARA IMPORTAR TUS DIAGRAMAS DESDE src/assets/
 // Descomenta y reemplaza los placeholders cuando guardes tus imágenes:
 import dfd0Img from '../assets/diagrama1.jfif';
-// import dfd1Img from '../assets/dfd_nivel1.png';
-// import dfd2Img from '../assets/dfd_nivel2.png';
+import dfd1Img from '../assets/diagrama4.jfif';
+import dfd2Img from '../assets/diagrama5.jfif';
 import derImg from '../assets/diagrama6.jpeg';
-// import dtsImg from '../assets/dts.png';
+import dtsImg from '../assets/diagrama7.jfif';
 import casosUsoImg from '../assets/diagrama8.jpeg';
-// import conceptualImg from '../assets/uml_conceptual.png';
+import conceptualImg from '../assets/diagrama9.jpeg';
 import secuenciaImg from '../assets/diagrama10.jpeg';
 // import actividadesImg from '../assets/uml_actividades.png';
 import clasesImg from '../assets/diagrama12.jpeg';
@@ -87,14 +87,14 @@ const DIAGRAMAS_ESTRUCTURADOS = [
     figura: 'Figura 4',
     titulo: 'DFD Nivel 1: Lista de Procesos',
     descripcion: '6 procesos principales: Registrar Venta, Gestionar Exención, Registrar Pago, Emitir Factura/Tickets, Controlar Ingreso y Reportar.',
-    src: crearPlaceholderDiagrama('FIGURA 4', 'DFD Nivel 1: Lista de Procesos', 'Flujos entre almacenes Clientes, Ventas, Exenciones, Facturas y Tickets', '#243b53'),
+    src: dfd1Img,
   },
   {
     id: 'dfd2',
     figura: 'Figura 5',
     titulo: 'DFD Nivel 2: Proceso 1 Registrar Venta',
     descripcion: 'Descomposición en subprocesos: 1.1 Consultar Disponibilidad, 1.2 Identificar/Registrar Cliente, 1.3 Calcular Monto y 1.4 Guardar Venta.',
-    src: crearPlaceholderDiagrama('FIGURA 5', 'DFD Nivel 2: Explosión Proceso 1', 'Cálculo de tarifas, extras y promociones (Jueves 2x1)', '#2c3e50'),
+    src: dfd2Img,
   },
   {
     id: 'der',
@@ -108,7 +108,7 @@ const DIAGRAMAS_ESTRUCTURADOS = [
     figura: 'Figura 7',
     titulo: 'Diagrama de Transición de Estados (DTS)',
     descripcion: 'Ciclo de vida de una venta: Pendiente → Con exención firmada → Pagada → En uso → Finalizada (o Cancelada / Expirada).',
-    src: crearPlaceholderDiagrama('FIGURA 7', 'Diagrama de Transición de Estados', 'Control obligatorio de firma de exención antes del pago', '#334155'),
+    src: dtsImg,
   },
 ];
 
@@ -125,7 +125,7 @@ const DIAGRAMAS_UML = [
     figura: 'Figura 9',
     titulo: 'Modelo Conceptual del Dominio',
     descripcion: 'Clases del dominio del negocio con sus asociaciones y multiplicidades principales.',
-    src: crearPlaceholderDiagrama('FIGURA 9 • UML', 'Modelo Conceptual del Dominio', 'Relaciones entre Cliente, Exención, Venta, Ticket, Atracción e Incidente', '#0f172a'),
+    src: conceptualImg,
   },
   {
     id: 'secuencia',

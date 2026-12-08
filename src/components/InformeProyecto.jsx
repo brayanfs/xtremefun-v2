@@ -25,7 +25,7 @@ import dtsImg from '../assets/diagrama7.jfif';
 import casosUsoImg from '../assets/diagrama8.jpeg';
 import conceptualImg from '../assets/diagrama9.jpeg';
 import secuenciaImg from '../assets/diagrama10.jpeg';
-// import actividadesImg from '../assets/uml_actividades.png';
+import actividadesImg from '../assets/diagrama11.jfif';
 import clasesImg from '../assets/diagrama12.jpeg';
 // =========================================================================
 
@@ -139,7 +139,7 @@ const DIAGRAMAS_UML = [
     figura: 'Figura 11',
     titulo: 'Diagrama de Actividades (Carriles)',
     descripcion: 'Flujo operativo dividido en 4 carriles: Cliente, Cajero/Personal, Sistema XtremeFun y Servicios Externos (Pagos, SIN, WhatsApp).',
-    src: crearPlaceholderDiagrama('FIGURA 11 • UML', 'Diagrama de Actividades', 'Decisiones de cliente registrado, exención vigente y método de pago', '#2c3e50'),
+    src: actividadesImg,
   },
   {
     id: 'clases',

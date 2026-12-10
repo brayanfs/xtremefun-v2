@@ -29,8 +29,7 @@ import clasesImg from '../assets/diagrama12.jpeg';
 // =========================================================================
 
 // =========================================================================
-// IMPORTACIÓN DEL VIDEO LOCAL DESDE src/assets/
-// Guarda tu archivo (ej. demo_xtremefun.mp4) en src/assets/ y ajusta el nombre si cambia:
+
 import videoLocal from '../assets/diagram1.mp4';
 // =========================================================================
 
@@ -64,7 +63,7 @@ const VIDEOS_PROYECTO = [
       'Explicación audiovisual alojada en línea sobre la arquitectura y flujo operativo en xtremefun .',
     tipo: 'enlace',
     // Reemplaza con tu enlace de YouTube o enlace directo .mp4:
-    url: 'https://www.youtube.com/watch?v=SRXH9AbT280&list=RDG1uR4_OGpTk&index=8',
+    url: 'https://youtu.be/oBEhke3ZlTY?si=46CWpFd_Ssd0GgUB',
   },
 ];
 

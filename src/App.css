@@ -160,7 +160,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 3.5rem 5%;
+    padding: 3.5rem 5% 2rem;
     max-width: 1200px;
     margin: 0 auto;
     gap: 3rem;
@@ -302,6 +302,88 @@ img {
     font-size: 0.9rem;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
     z-index: 3;
+}
+
+/* 5.1 VIDEO ORIENTATIVO EN INICIO */
+.home-video-orientativo {
+    max-width: 1000px;
+    margin: 0 auto 4rem;
+    padding: 0 5%;
+}
+
+.home-video-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    border: 1px solid #eef2f6;
+    border-top: 5px solid var(--primary);
+}
+
+.home-video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.home-video-aviso {
+    display: inline-block;
+    background-color: rgba(244, 180, 26, 0.18);
+    color: var(--text-dark);
+    border: 1px solid var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.85rem;
+    border-radius: 50px;
+}
+
+.home-video-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.home-video-link:hover {
+    color: var(--text-dark);
+    text-decoration: underline;
+}
+
+.home-video-card h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 0.45rem;
+}
+
+.home-video-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    max-width: 760px;
+}
+
+.home-video-player-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--text-dark);
+    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.12);
+}
+
+.home-video-player {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
 }
 
 /* 6. MODAL */
@@ -481,7 +563,7 @@ img {
     .hero {
         flex-direction: column;
         text-align: center;
-        padding: 2.5rem 5% 3.5rem;
+        padding: 2.5rem 5% 2rem;
         gap: 2.5rem;
         min-height: auto;
     }
@@ -503,6 +585,19 @@ img {
     .hero-image {
         width: 100%;
         max-width: 540px;
+    }
+
+    .home-video-card {
+        text-align: center;
+    }
+
+    .home-video-header {
+        justify-content: center;
+    }
+
+    .home-video-card p {
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 
@@ -556,6 +651,10 @@ img {
         padding: 0.35rem 1rem;
         font-size: 0.8rem;
     }
+
+    .home-video-orientativo {
+        margin-bottom: 3rem;
+    }
 }
 
 /* =========================================
@@ -580,7 +679,7 @@ img {
     }
 
     .hero {
-        padding: 2rem 4% 3rem;
+        padding: 2rem 4% 1.75rem;
         gap: 2rem;
     }
 
@@ -603,5 +702,19 @@ img {
         width: 100%;
         height: auto;
         max-height: none;
+    }
+
+    .home-video-orientativo {
+        padding: 0 4%;
+        margin-bottom: 2.5rem;
+    }
+
+    .home-video-card {
+        border-radius: 16px;
+        padding: 1.15rem;
+    }
+
+    .home-video-player-wrap {
+        border-radius: 12px;
     }
 }

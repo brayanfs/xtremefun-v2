@@ -16,7 +16,6 @@ import fig25Img from '../assets/25.png';
 
 // =========================================================================
 // ESPACIO PARA IMPORTAR TUS DIAGRAMAS DESDE src/assets/
-// Descomenta y reemplaza los placeholders cuando guardes tus imágenes:
 import dfd0Img from '../assets/diagrama1.jfif';
 import dfd1Img from '../assets/diagrama4.jfif';
 import dfd2Img from '../assets/diagrama5.jfif';
@@ -28,6 +27,46 @@ import secuenciaImg from '../assets/diagrama10.jpeg';
 import actividadesImg from '../assets/diagrama11.jfif';
 import clasesImg from '../assets/diagrama12.jpeg';
 // =========================================================================
+
+// =========================================================================
+// IMPORTACIÓN DEL VIDEO LOCAL DESDE src/assets/
+// Guarda tu archivo (ej. demo_xtremefun.mp4) en src/assets/ y ajusta el nombre si cambia:
+import videoLocal from '../assets/diagram1.mp4';
+// =========================================================================
+
+// Convierte automáticamente enlaces normales de YouTube (watch, shorts, youtu.be) a formato /embed/
+const obtenerUrlEmbed = (url) => {
+  if (!url) return '';
+  const matchYt = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  if (matchYt) {
+    return `https://www.youtube.com/embed/${matchYt[1]}`;
+  }
+  return url;
+};
+
+const VIDEOS_PROYECTO = [
+  {
+    id: 'video-local',
+    etiqueta: 'Video 1 • Local',
+    titulo: 'Demostración de diagrama del Sistema Xtreme Fun',
+    descripcion:
+      'explicacion sobre diagrama usado en el proyecto, mostrando la arquitectura y flujo operativo en xtreme fun.',
+    tipo: 'local',
+    src: videoLocal,
+  },
+  {
+    id: 'video-enlace',
+    etiqueta: 'Video 2 • Enlace',
+    titulo: 'Presentación de diagramas en Línea del Proyecto',
+    descripcion:
+      'Explicación audiovisual alojada en línea sobre la arquitectura y flujo operativo en xtremefun .',
+    tipo: 'enlace',
+    // Reemplaza con tu enlace de YouTube o enlace directo .mp4:
+    url: 'https://www.youtube.com/watch?v=SRXH9AbT280&list=RDG1uR4_OGpTk&index=8',
+  },
+];
 
 // Generador de marcador visual SVG mientras conectas tus diagramas reales en src/assets/
 const crearPlaceholderDiagrama = (codigo, titulo, subtitulo, colorFondo = '#2C3E50') => {
@@ -421,6 +460,13 @@ const InformeProyecto = ({ volverAlInicio }) => {
             onClick={() => irASeccion('prototipos')}
           >
             Prototipos y Cierre
+          </button>
+          <button
+            type="button"
+            className={seccionActiva === 'videos' ? 'active' : ''}
+            onClick={() => irASeccion('videos')}
+          >
+            Videos
           </button>
         </div>
 
@@ -856,6 +902,73 @@ const InformeProyecto = ({ volverAlInicio }) => {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="videos" className="informe-seccion">
+          <div className="seccion-titulo-bloque">
+            <span className="parte-badge">MULTIMEDIA</span>
+            <h2>Videos del Proyecto</h2>
+            <p>Demostración local y presentación en línea del sistema Xtreme Fun.</p>
+          </div>
+
+          <div className="grid-dos-columnas">
+            {VIDEOS_PROYECTO.map((vid) => {
+              const esArchivoDirecto =
+                vid.tipo === 'enlace' && /\.(mp4|webm|ogg)(\?.*)?$/i.test(vid.url || '');
+              const embedSrc = vid.tipo === 'enlace' ? obtenerUrlEmbed(vid.url) : '';
+
+              return (
+                <div key={vid.id} className="info-card">
+                  <div className="card-header-flex">
+                    <span className="inf-badge-figura">{vid.etiqueta}</span>
+                    {vid.tipo === 'enlace' && vid.url && (
+                      <a
+                        href={vid.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inf-video-ext-link"
+                      >
+                        Abrir enlace ↗
+                      </a>
+                    )}
+                  </div>
+
+                  <h3 style={{ marginTop: '0.5rem' }}>{vid.titulo}</h3>
+                  <p>{vid.descripcion}</p>
+
+                  <div className="inf-video-wrapper">
+                    {vid.tipo === 'local' ? (
+                      <video
+                        src={vid.src}
+                        controls
+                        preload="metadata"
+                        className="inf-video-frame"
+                      >
+                        Tu navegador no soporta la reproducción de video HTML5.
+                      </video>
+                    ) : esArchivoDirecto ? (
+                      <video
+                        src={vid.url}
+                        controls
+                        preload="metadata"
+                        className="inf-video-frame"
+                      >
+                        Tu navegador no soporta la reproducción de video HTML5.
+                      </video>
+                    ) : (
+                      <iframe
+                        src={embedSrc}
+                        title={vid.titulo}
+                        className="inf-video-frame"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

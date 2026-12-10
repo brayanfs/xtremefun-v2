@@ -705,6 +705,40 @@
     color: var(--text-dark, #2C3E50);
 }
 
+/* VIDEOS DEL PROYECTO */
+.inf-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 1rem;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #0f172a;
+    border: 1px solid #e2e8f0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.inf-video-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    object-fit: cover;
+}
+
+.inf-video-ext-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--secondary, #5D8AA8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.inf-video-ext-link:hover {
+    color: var(--text-dark, #2C3E50);
+    text-decoration: underline;
+}
+
 /* REPOSITORIO */
 .repo-box {
     margin-top: 1rem;

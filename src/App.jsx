@@ -25,6 +25,28 @@ const HERO_SLIDES = [
   { src: hero5Img, alt: 'Trampoline Park - Vista 5' },
 ];
 
+// =========================================================================
+// VIDEO ORIENTATIVO POR ENLACE (PRECAUCIONES Y CONSEJOS EN ATRACCIONES)
+// Reemplaza `url` con tu enlace de YouTube o enlace directo a video (.mp4)
+const VIDEO_ORIENTATIVO_ENLACE = {
+  titulo: 'Precauciones y Consejos en las Atracciones',
+  descripcion:
+    'Revisa las recomendaciones de seguridad, uso de calcetines antideslizantes, supervisión de menores y normas de convivencia antes de ingresar.',
+  url: 'https://youtu.be/BTFmtTHMPNk?si=vB5dnrP9TgZ1467I',
+};
+
+const obtenerUrlEmbedVideo = (url) => {
+  if (!url) return '';
+  const matchYt = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  if (matchYt) {
+    return `https://www.youtube.com/embed/${matchYt[1]}`;
+  }
+  return url;
+};
+// =========================================================================
+
 const STORAGE_KEY_PERSONAL = 'xtremefun_personal_v1';
 const STORAGE_KEY_VENTAS = 'xtremefun_ventas_qr_v1';
 const STORAGE_KEY_CLIENTE_SESION = 'xtremefun_cliente_sesion_v1';
@@ -451,6 +473,11 @@ function App() {
     navegarA('home');
   };
 
+  const esVideoDirecto = /\.(mp4|webm|ogg)(\?.*)?$/i.test(
+    VIDEO_ORIENTATIVO_ENLACE.url || ''
+  );
+  const urlEmbedVideo = obtenerUrlEmbedVideo(VIDEO_ORIENTATIVO_ENLACE.url);
+
   return (
     <div className="app-container">
       <header className="header">
@@ -563,64 +590,108 @@ function App() {
       </header>
 
       {vistaActual === 'home' && (
-        <main className="hero">
-          <div className="hero-content">
-            <p className="subtitle">PARQUE DE DIVERSIÓN • ZONA SUR • LA PAZ</p>
-            <h2 className="title">XTREME FUN<br /><span className="highlight">MEGACENTER</span></h2>
-            <p className="description">
-              Una partida de bowling, saltos en Trampoline Park y una vuelta en los autos chocadores.
-            </p>
-            <div className="hero-buttons">
-              <button type="button" className="btn-primary" onClick={() => navegarA('atracciones')}>
-                Ver Atracciones
-              </button>
-              <button type="button" className="btn-secondary" onClick={() => navegarA('cumpleanos')}>
-                Cumpleaños
-              </button>
-            </div>
-          </div>
-
-          <div className="hero-image">
-            <div className="hero-carousel-box">
-              <img
-                src={HERO_SLIDES[heroIndex].src}
-                alt={HERO_SLIDES[heroIndex].alt}
-              />
-
-              <button
-                type="button"
-                className="hero-carousel-btn prev"
-                onClick={irHeroAnterior}
-                aria-label="Imagen anterior"
-              >
-                ‹
-              </button>
-
-              <button
-                type="button"
-                className="hero-carousel-btn next"
-                onClick={irHeroSiguiente}
-                aria-label="Siguiente imagen"
-              >
-                ›
-              </button>
-
-              <div className="hero-carousel-dots">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.alt}
-                    type="button"
-                    className={`hero-dot ${idx === heroIndex ? 'active' : ''}`}
-                    onClick={() => setHeroIndex(idx)}
-                    aria-label={`Ver imagen ${idx + 1}`}
-                  />
-                ))}
+        <>
+          <main className="hero">
+            <div className="hero-content">
+              <p className="subtitle">PARQUE DE DIVERSIÓN • ZONA SUR • LA PAZ</p>
+              <h2 className="title">XTREME FUN<br /><span className="highlight">MEGACENTER</span></h2>
+              <p className="description">
+                Una partida de bowling, saltos en Trampoline Park y una vuelta en los autos chocadores.
+              </p>
+              <div className="hero-buttons">
+                <button type="button" className="btn-primary" onClick={() => navegarA('atracciones')}>
+                  Ver Atracciones
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => navegarA('cumpleanos')}>
+                  Cumpleaños
+                </button>
               </div>
             </div>
 
-            <div className="badge">Nivel 3</div>
-          </div>
-        </main>
+            <div className="hero-image">
+              <div className="hero-carousel-box">
+                <img
+                  src={HERO_SLIDES[heroIndex].src}
+                  alt={HERO_SLIDES[heroIndex].alt}
+                />
+
+                <button
+                  type="button"
+                  className="hero-carousel-btn prev"
+                  onClick={irHeroAnterior}
+                  aria-label="Imagen anterior"
+                >
+                  ‹
+                </button>
+
+                <button
+                  type="button"
+                  className="hero-carousel-btn next"
+                  onClick={irHeroSiguiente}
+                  aria-label="Siguiente imagen"
+                >
+                  ›
+                </button>
+
+                <div className="hero-carousel-dots">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.alt}
+                      type="button"
+                      className={`hero-dot ${idx === heroIndex ? 'active' : ''}`}
+                      onClick={() => setHeroIndex(idx)}
+                      aria-label={`Ver imagen ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="badge">Nivel 3</div>
+            </div>
+          </main>
+
+          <section className="home-video-orientativo" aria-label="Video orientativo de seguridad y consejos">
+            <div className="home-video-card">
+              <div className="home-video-header">
+                <span className="home-video-aviso">Importante: Video enlace</span>
+                {VIDEO_ORIENTATIVO_ENLACE.url && (
+                  <a
+                    href={VIDEO_ORIENTATIVO_ENLACE.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="home-video-link"
+                  >
+                    Abrir en nueva pestaña ↗
+                  </a>
+                )}
+              </div>
+
+              <h3>{VIDEO_ORIENTATIVO_ENLACE.titulo}</h3>
+              <p>{VIDEO_ORIENTATIVO_ENLACE.descripcion}</p>
+
+              <div className="home-video-player-wrap">
+                {esVideoDirecto ? (
+                  <video
+                    src={VIDEO_ORIENTATIVO_ENLACE.url}
+                    controls
+                    preload="metadata"
+                    className="home-video-player"
+                  >
+                    Tu navegador no soporta la reproducción de video HTML5.
+                  </video>
+                ) : (
+                  <iframe
+                    src={urlEmbedVideo}
+                    title={VIDEO_ORIENTATIVO_ENLACE.titulo}
+                    className="home-video-player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                )}
+              </div>
+            </div>
+          </section>
+        </>
       )}
 
       {vistaActual === 'atracciones' && (
